@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual reality for attention after stroke</title>
+<meta name="description" content="An evidence review of virtual reality (VR) in rehabilitation for sustained attention deficits after chronic stroke.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="brain" aria-hidden="true"></canvas>
+
+<!-- Fixed chrome: current-section dropdown (top left), glossary (top right), progress line (left) -->
+<header class="chrome">
+  <nav class="section-nav" aria-label="Sections">
+    <button class="section-toggle" type="button" aria-expanded="false" aria-controls="section-menu">
+      <span class="section-current" aria-live="polite">
+        <span class="sec-num" data-num></span>
+        <span class="sec-title" data-title>Contents</span>
+      </span>
+      <svg class="chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <ol class="section-menu" id="section-menu" hidden>
+      <li><a href="#introduction" data-index="0"><span class="m-num">1</span>Introduction</a></li>
+      <li><a href="#regimen" data-index="1"><span class="m-num">2</span>A rehab regimen: VR</a></li>
+      <li><a href="#loop" data-index="2"><span class="m-num">3</span>How the feedback loop works</a></li>
+      <li><a href="#conclusion" data-index="3"><span class="m-num">4</span>Conclusion</a></li>
+      <li><a href="#references" data-index="4"><span class="m-num">5</span>References</a></li>
+    </ol>
+  </nav>
+  <button class="glossary-open" type="button" aria-haspopup="dialog">Glossary</button>
+</header>
+
+<div class="progress" aria-hidden="true"><span class="progress-fill"></span></div>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="top" aria-label="Title">
+    <div class="hero-top">
+      <h1 class="display hero-h1">
+        <span class="h1-a">Virtual reality</span>
+        <span class="h1-b">for attention</span>
+        <span class="h1-c">after stroke</span>
+      </h1>
+      <p class="hero-sub">An evidence review of VR in rehabilitation for sustained attention deficits after chronic stroke.</p>
+    </div>
+
+    <figure class="fiber-key">
+      <figcaption>Fibre colour shows direction</figcaption>
+      <ul>
+        <li><span class="sw sw-r"></span>left ↔ right</li>
+        <li><span class="sw sw-g"></span>front ↔ back</li>
+        <li><span class="sw sw-b"></span>up ↕ down</li>
+      </ul>
+    </figure>
+
+    <a class="scroll-cue" href="#introduction">
+      Scroll
+      <span class="cue-ring" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 2v10M3 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </section>
+
+  <!-- 1. INTRODUCTION -->
+  <section class="chapter" id="introduction" data-section="0" data-title="Introduction">
+    <h2 class="display chapter-h"><span class="num">1</span>Introduction</h2>
+    <div class="prose sheet">
+      <p>Over the past 20 years, from 2000 to 2020, the lifetime risk of having stroke increased by 30%, with 11.9 million new cases of stroke reported in 2021 (<a class="cite" href="https://www.healthdata.org/research-analysis/library/global-regional-and-national-burden-stroke-and-its-risk-factors-1990-2021" target="_blank" rel="noopener">Feigin et al., 2024</a>). Research on 329 stroke survivors in 2024 shows that stroke survivors can face different levels of post-stroke <button class="term" type="button" data-term="cognitive">cognitive</button> impairments (PSCI). A longitudinal study of 13,311 participants with a history of stroke shows faster declines in selective sustained attention over time (<a class="cite" href="https://link.springer.com/article/10.1186/s12916-023-02908-5" target="_blank" rel="noopener">Hua et al., 2023</a>).</p>
+      <p class="lead">This website provides an integrated and scientific viewpoint on the effectiveness of Virtual Reality (VR) technology in post-chronic stroke <button class="term" type="button" data-term="neurorehab">rehabilitation</button> regimens for sustained attention deficit.</p>
+    </div>
+  </section>
+
+  <!-- 2. A REHAB REGIMEN: VR (gallery) -->
+  <section class="chapter gallery" id="regimen" data-section="1" data-title="A rehab regimen: VR">
+    <div class="gallery-pin">
+      <div class="gallery-track">
+
+        <div class="room room-title">
+          <h2 class="display chapter-h"><span class="num">2</span>A rehab regimen: VR</h2>
+          <p class="room-hint">Five exhibits in two rooms. Keep scrolling to walk through them.</p>
+        </div>
+
+        <div class="room">
+          <h3 class="room-h">Who needs this alternative regimen?</h3>
+        </div>
+
+        <article class="exhibit">
+          <div class="frame" role="img" aria-label="Scattered points of different sizes and colours, standing for patients who each differ">
+            <svg viewBox="0 0 400 300" aria-hidden="true">
+              <g fill="none" stroke-width="1.4">
+                <circle cx="70" cy="80" r="16" stroke="#ff3d6e"/><circle cx="140" cy="190" r="9" stroke="#4dffa0"/>
+                <circle cx="210" cy="70" r="24" stroke="#5f82ff"/><circle cx="300" cy="140" r="13" stroke="#ffe45c"/>
+                <circle cx="95" cy="240" r="20" stroke="#ff5bd8"/><circle cx="250" cy="235" r="7" stroke="#ff3d6e"/>
+                <circle cx="340" cy="60" r="10" stroke="#4dffa0"/><circle cx="185" cy="140" r="5" stroke="#eef0fb"/>
+                <circle cx="350" cy="235" r="18" stroke="#5f82ff"/>
+                <path d="M70 80 L185 140 L300 140 M185 140 L140 190 M210 70 L185 140" stroke="rgba(238,240,251,.25)" stroke-dasharray="3 5"/>
+              </g>
+            </svg>
+          </div>
+          <h4 class="plaque-h">Every patient is different</h4>
+          <p>As there are many options to set up cognitive <button class="term" type="button" data-term="neurorehab">rehabilitation</button> training personalized to a patient’s specific PSCI, the heterogeneity among patients and limited resources from medical institutions can restrict the adjustment.</p>
+        </article>
+
+        <article class="exhibit">
+          <div class="frame" role="img" aria-label="Outline of a VR headset with rings spreading out from it">
+            <svg viewBox="0 0 400 300" aria-hidden="true">
+              <g fill="none" stroke-width="1.5" stroke-linecap="round">
+                <path d="M200 150 m-150 0 a150 110 0 0 1 300 0" stroke="rgba(95,130,255,.35)"/>
+                <path d="M200 150 m-120 0 a120 85 0 0 1 240 0" stroke="rgba(77,255,160,.45)"/>
+                <path d="M200 150 m-92 0 a92 62 0 0 1 184 0" stroke="rgba(255,61,110,.55)"/>
+                <rect x="128" y="132" width="144" height="70" rx="22" stroke="#eef0fb"/>
+                <path d="M152 202 q48 22 96 0" stroke="#eef0fb"/>
+                <path d="M128 160 q-38 6 -46 40 M272 160 q38 6 46 40" stroke="#ff5bd8"/>
+                <circle cx="172" cy="167" r="13" stroke="#5f82ff"/><circle cx="228" cy="167" r="13" stroke="#5f82ff"/>
+              </g>
+            </svg>
+          </div>
+          <h4 class="plaque-h">Why VR</h4>
+          <p>Therefore, VR, a technology to create a virtual immersive environment, became an interesting technology to develop rehabilitation design. VR is believed to sustain patients’ focus during training while allowing more timely adjustment of tasks and scenes for personalization.</p>
+        </article>
+
+        <article class="exhibit">
+          <div class="frame" role="img" aria-label="A hand-drawn clock reading ten past eleven, like the clock-drawing task in the MoCA">
+            <svg viewBox="0 0 400 300" aria-hidden="true">
+              <g fill="none" stroke-linecap="round">
+                <circle cx="200" cy="150" r="104" stroke="#eef0fb" stroke-width="1.6"/>
+                <g fill="#a9aed3" stroke="none" font-family="Archivo, sans-serif" font-size="15" text-anchor="middle">
+                  <text x="200" y="66">12</text><text x="246" y="78">1</text><text x="279" y="111">2</text><text x="292" y="155">3</text>
+                  <text x="279" y="199">4</text><text x="246" y="232">5</text><text x="200" y="244">6</text><text x="154" y="232">7</text>
+                  <text x="121" y="199">8</text><text x="108" y="155">9</text><text x="121" y="111">10</text><text x="154" y="78">11</text>
+                </g>
+                <path d="M200 150 L168 98" stroke="#ff3d6e" stroke-width="3"/>
+                <path d="M200 150 L262 115" stroke="#4dffa0" stroke-width="2"/>
+                <circle cx="200" cy="150" r="3.5" fill="#eef0fb" stroke="none"/>
+              </g>
+            </svg>
+          </div>
+          <h4 class="plaque-h">Measuring the baseline</h4>
+          <p>To assess the baseline <button class="term" type="button" data-term="cognitive">cognitive ability</button> of participants, who are all stroke survivors, the research team used the Montreal Cognitive Assessment (MoCA) and the Kinesthetic and Visual Imagery Questionnaire (KVIQ) (<a class="cite" href="https://doi.org/10.1186/s12984-025-01730-9" target="_blank" rel="noopener">Wan et al., 2025</a>).</p>
+        </article>
+
+        <div class="room">
+          <h3 class="room-h">How do we define “improvement”?</h3>
+          <p class="room-sub">Current evidence of VR impacts</p>
+        </div>
+
+        <article class="exhibit">
+          <div class="frame" role="img" aria-label="Two bars comparing attention before and after training, drawn from a small sample">
+            <svg viewBox="0 0 400 300" aria-hidden="true">
+              <g fill="none" stroke-width="1.5">
+                <path d="M70 250 H330" stroke="rgba(238,240,251,.4)"/>
+                <rect x="120" y="160" width="60" height="90" stroke="#5f82ff"/>
+                <rect x="220" y="100" width="60" height="150" stroke="#4dffa0"/>
+                <path d="M150 140 C180 80 220 70 245 84" stroke="#ff3d6e" stroke-dasharray="4 5"/>
+                <path d="M238 78 l9 6 -7 8" stroke="#ff3d6e"/>
+              </g>
+              <g fill="#a9aed3" font-family="Archivo, sans-serif" font-size="14" text-anchor="middle">
+                <text x="150" y="274">before</text><text x="250" y="274">after</text>
+                <text x="310" y="60" fill="#ffe45c" font-size="13">small n</text>
+              </g>
+            </svg>
+          </div>
+          <h4 class="plaque-h">The MoCA attention domain</h4>
+          <p>Several clinical cases have shown an increase in attention level of post-stroke patients after training compared to baseline (pre-training) through the Attention domain in MoCA (<a class="cite" href="https://www.sciencedirect.com/science/article/abs/pii/S1230281314000919" target="_blank" rel="noopener">Mroczkowska et al., 2014</a>), but the small sample size limits the generalizability of the finding. However, the attention domain in MoCA does not specifically represent sustained attention as we are interested in.</p>
+        </article>
+
+        <article class="exhibit">
+          <div class="frame" role="img" aria-label="A stream of letters as in a Continuous Performance Test, with the target letter highlighted">
+            <svg viewBox="0 0 400 300" aria-hidden="true">
+              <g font-family="Archivo, sans-serif" font-weight="700" font-size="34" text-anchor="middle" fill="rgba(238,240,251,.35)">
+                <text x="50" y="165">K</text><text x="100" y="165">A</text><text x="150" y="165">X</text>
+                <text x="200" y="165">B</text><text x="250" y="165" fill="#4dffa0">A</text><text x="300" y="165" fill="#4dffa0">X</text>
+                <text x="350" y="165">H</text>
+              </g>
+              <rect x="226" y="122" width="98" height="58" rx="12" fill="none" stroke="#4dffa0" stroke-width="1.5"/>
+              <path d="M30 210 H370" stroke="rgba(95,130,255,.5)" stroke-dasharray="2 8" stroke-width="2"/>
+            </svg>
+          </div>
+          <h4 class="plaque-h">A VR version of the Continuous Performance Test</h4>
+          <p>Besides, another study (<a class="cite" href="https://doi.org/10.1080/13825580600943473" target="_blank" rel="noopener">Parsons et al., 2007</a>) using immersive VR on boys with attention deficit hyperactivity disorder (ADHD) customized the Continuous Performance Test (CPT) to assess post-training impacts on sustained attention deficit in comparison to healthy controls. However, this paper’s validation of the newly created CPT was used with 12 boys (aged 8–12), and more validation is needed for adult post-stroke participants to determine whether the scale can reflect the cognitive impairment similarly.</p>
+        </article>
+
+      </div>
+      <div class="gallery-meter" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- 3. FEEDBACK LOOP -->
+  <section class="chapter" id="loop" data-section="2" data-title="How the feedback loop works">
+    <h2 class="display chapter-h"><span class="num">3</span>How the feedback loop works</h2>
+    <p class="loop-intro">For the dual-task VR-BCI regimen (<a class="cite" href="https://doi.org/10.1186/s12984-025-01730-9" target="_blank" rel="noopener">Wan et al., 2025</a>). Select any part of the loop to read how it works.</p>
+
+    <div class="loop-layout">
+      <div class="diagram-wrap">
+        <svg class="diagram" viewBox="0 0 760 560" role="group" aria-label="Feedback loop of the dual-task VR-BCI regimen">
+          <defs>
+            <linearGradient id="loopGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff3d6e"/><stop offset=".5" stop-color="#4dffa0"/><stop offset="1" stop-color="#5f82ff"/>
+            </linearGradient>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#eef0fb"/>
+            </marker>
+          </defs>
+
+          <!-- loop arrows -->
+          <g class="flows" fill="none">
+            <path class="flow" d="M150 216 C160 130 200 108 244 104" marker-end="url(#arrow)"/>
+            <path class="flow" d="M516 104 C572 110 622 150 636 214" marker-end="url(#arrow)"/>
+            <path class="flow" d="M640 344 C632 424 548 456 476 456" marker-end="url(#arrow)"/>
+            <path class="flow" d="M284 456 C222 456 168 408 146 346" marker-end="url(#arrow)"/>
+            <path class="outcome-link" d="M86 342 V436" stroke-dasharray="4 6"/>
+          </g>
+          <g class="flow-labels" font-size="13">
+            <text x="140" y="132" text-anchor="end">performs</text>
+            <text x="140" y="150" text-anchor="end">both tasks</text>
+            <text x="620" y="140">brain activity</text>
+            <text x="628" y="430">signal compared</text>
+            <text x="164" y="470" text-anchor="end">adjusts difficulty</text>
+            <text x="164" y="487" text-anchor="end">and pedal speed</text>
+            <text x="96" y="394">before vs. after</text>
+          </g>
+
+          <!-- nodes -->
+          <g class="node" data-node="patient" style="--c:#eef0fb" tabindex="0" role="button" aria-pressed="false" aria-label="Patient">
+            <rect x="40" y="220" width="160" height="120" rx="20"/>
+            <circle class="ico" cx="120" cy="256" r="14"/>
+            <path class="ico" d="M94 296 q26 -30 52 0"/>
+            <text x="120" y="324">Patient</text>
+          </g>
+
+          <g class="node" data-node="vr" style="--c:#4dffa0" tabindex="0" role="button" aria-pressed="false" aria-label="Virtual environment">
+            <rect x="250" y="28" width="262" height="156" rx="22"/>
+            <text x="381" y="58">Virtual environment</text>
+          </g>
+          <g class="node chip" data-node="cognitive" style="--c:#4dffa0" tabindex="0" role="button" aria-pressed="false" aria-label="Cognitive task">
+            <rect x="266" y="76" width="112" height="92" rx="14"/>
+            <path class="ico" d="M310 104 h24 M310 114 h16 M310 124 h24"/>
+            <text x="322" y="152">Cognitive task</text>
+          </g>
+          <g class="node chip" data-node="motor" style="--c:#4dffa0" tabindex="0" role="button" aria-pressed="false" aria-label="Motor task: pedaling">
+            <rect x="386" y="76" width="112" height="92" rx="14"/>
+            <circle class="ico" cx="442" cy="114" r="14"/>
+            <path class="ico" d="M442 114 l10 -9 M442 114 l-10 9"/>
+            <text x="442" y="152">Pedaling</text>
+          </g>
+
+          <g class="node" data-node="eeg" style="--c:#5f82ff" tabindex="0" role="button" aria-pressed="false" aria-label="EEG, frontal alpha and beta">
+            <rect x="560" y="220" width="160" height="120" rx="20"/>
+            <path class="ico" d="M584 262 l10 0 6 -14 8 28 8 -22 6 12 8 -8 8 10 6 -6 10 0 8 -10 8 18 6 -8 14 0"/>
+            <text x="640" y="300">Frontal EEG</text>
+            <text class="sub" x="640" y="318">α 7–13 Hz</text>
+            <text class="sub" x="640" y="334">β 14–30 Hz</text>
+          </g>
+
+          <g class="node" data-node="threshold" style="--c:#ff3d6e" tabindex="0" role="button" aria-pressed="false" aria-label="Patient-specific threshold">
+            <rect x="288" y="400" width="186" height="112" rx="20"/>
+            <path class="ico" d="M312 440 H450" stroke-dasharray="5 5"/>
+            <path class="ico" d="M312 458 q20 -6 34 -14 t32 -18 t30 30 t42 -8"/>
+            <text x="381" y="490">Patient threshold</text>
+          </g>
+
+          <g class="node" data-node="outcome" style="--c:#ffe45c" tabindex="0" role="button" aria-pressed="false" aria-label="Outcome measures: TUGT and SDMT">
+            <rect x="24" y="440" width="190" height="94" rx="20"/>
+            <text x="119" y="478">Outcome measures</text>
+            <text class="sub" x="119" y="500">TUGT and SDMT</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="details sheet" aria-live="polite">
+        <article data-detail="patient">
+          <h3>Patient</h3>
+          <p>A stroke survivor wears the VR headset and an EEG cap while seated at a pedaling device. Each pass through the loop starts and ends with what the patient is doing.</p>
+          <p>The dual-task design was intended to better mimic real-life multitasking, which may help improvements in attention carry over to daily activities.</p>
+        </article>
+        <article data-detail="vr">
+          <h3>Virtual environment</h3>
+          <p>VR joins the dual-task system where patients are required to work on both a motor (ex: pedaling) and cognitive (ex: imagine an action, memorize patterns, arrange in order, etc.) task in a virtual environment.</p>
+          <p>Virtual reality creates an immersive and dynamic environment, but it is unknown if specific visual design elements in VR correlate with the cognitive outcome post-training. <a class="cite" href="https://link.springer.com/article/10.1186/s12984-024-01489-5" target="_blank" rel="noopener">Cucinella et al. (2025)</a> emphasized that it was more important to adjust the training’s complexity to patients’ cognitive capacity than to personalize space design.</p>
+        </article>
+        <article data-detail="cognitive">
+          <h3>Cognitive task</h3>
+          <p>Inside the virtual environment, the patient works on a cognitive task, for example imagining an action, memorizing patterns or arranging items in order.</p>
+          <p>The complexity of this task is adjusted from the patient’s frontal EEG during the session.</p>
+        </article>
+        <article data-detail="motor">
+          <h3>Motor task: pedaling</h3>
+          <p>Pedaling is the second, motor task. Based on the physical condition and cognitive performance during the training, a threshold was established for each patient, at which the second motor task (pedaling) would be activated respectively with cognitive tasks.</p>
+        </article>
+        <article data-detail="eeg">
+          <h3>Frontal EEG</h3>
+          <p>Electroencephalogram (EEG) signals, specifically Alpha (7–13 Hz) and Beta (14–30 Hz) from the frontal cortex, were tracked during a VR training session to adjust the complexity of the task and the speed of motor activity.</p>
+        </article>
+        <article data-detail="threshold">
+          <h3>Patient threshold</h3>
+          <p>Based on the physical condition and cognitive performance during the training, a threshold was established for each patient, at which the second motor task (pedaling) would be activated respectively with cognitive tasks.</p>
+          <p>Crossing it feeds back into the virtual environment: the complexity of the task and the speed of motor activity change to suit the patient.</p>
+        </article>
+        <article data-detail="outcome">
+          <h3>Outcome measures</h3>
+          <p>Improvement in attention level pre- and post-training was shown in Timed Up and Go Test (TUGT) and Symbol Digit Modalities Test (SDMT); especially, TUGT showed that dual-task BCI pedaling training based on VR, compared to the traditional pedaling regimen, correlated with significantly more beneficial improvement in attention level.</p>
+          <p>However, the difference in the severity of attention deficit post-stroke was not considered, which can lead to a mis-evaluation of attention enhancement over training sessions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CONCLUSION -->
+  <section class="chapter" id="conclusion" data-section="3" data-title="Conclusion">
+    <h2 class="display chapter-h"><span class="num">4</span>Conclusion</h2>
+    <div class="prose sheet">
+      <p class="lead">VR-BCI is a novel regimen design which is still in the early stages of exploration. There is no paper evaluating the clinical efficacy of VR solely in improving the attention level of patients post-stroke.</p>
+      <p>Recent studies focused more on integrating VR into a novel BCI (brain-computer interaction) rehabilitation paradigm. Although there is proof of better clinical efficacy in VR-BCI than in traditional training, those papers may have different baseline cognitive impairments among participants or unbalanced randomized control or different attention assessments.</p>
+      <p>A high dropout rate of participants in this novel training program, recorded in <a class="cite" href="https://doi.org/10.1186/s12984-025-01730-9" target="_blank" rel="noopener">Wan et al. (2025)</a>, could affect statistical analysis of papers exploring the clinical efficacy. Among potential factors are the side effects of VR and participants’ feelings towards it. <a class="cite" href="https://doi.org/10.1007/s10055-021-00534-1" target="_blank" rel="noopener">Lorentz et al. (2023)</a> show that there are no significant effects reported by participants. However, participants with more severe impairment had trouble staying attentive to instructions. As the majority of papers surveyed participants in a wide range of ages, older patients can struggle to learn about the new technology, especially with the head-mounted set settings and buttons; this finding also suggested that further development in the prototype from instruction to training is needed in research on the clinical efficacy of VR in improving sustained attention post-stroke.</p>
+      <!-- TODO: unfinished sentence in the source draft: "Also, Chatterjee et al., 2022 ..." (https://ieeexplore.ieee.org/document/9732984) -->
+      <p>As left frontotemporal hubs are associated with attention (<a class="cite" href="#ref-weaver">Weaver et al., 2021</a>), and the frontoparietal network is important for sustaining attention tasks (<a class="cite" href="#ref-mizuno">Mizuno et al., 2022</a>), future research can look into whether those abnormalities are shown in prefrontal EEG (β- and α-band). Further research can consider functional near-infrared spectroscopy (fNIRS), which was used in <a class="cite" href="#ref-blume">Blume et al.’s (2017)</a> trials on 90 ADHD students, as a real-time neurofeedback signal during cognitive task performance besides EEG.</p>
+      <p>The training prototype also needs to consider methods to collect real-time EEG and how physicians can intervene in the VR environment to create timely adjusted cognitive tasks. Still, based on current findings, it is hard to tell if VR alone is associated with or correlated with sustained attention improvement in post-stroke patients.</p>
+    </div>
+  </section>
+
+  <!-- 5. REFERENCES -->
+  <section class="chapter" id="references" data-section="4" data-title="References">
+    <h2 class="display chapter-h"><span class="num">5</span>References</h2>
+    <ol class="refs sheet">
+      <li id="ref-apa">American Psychological Association. (2018, April 19). <i>APA dictionary of psychology</i>. Dictionary.Apa.Org. <a href="https://dictionary.apa.org/cognitive-ability" target="_blank" rel="noopener">https://dictionary.apa.org/cognitive-ability</a></li>
+      <li id="ref-blume">Blume, F., Hudak, J., Dresler, T., Ehlis, A.-C., Kühnhausen, J., Renner, T. J., &amp; Gawrilow, C. (2017). NIRS-based neurofeedback training in a virtual reality classroom for children with attention-deficit/hyperactivity disorder: Study protocol for a randomized controlled trial. <i>Trials, 18</i>(1), Article 41. <a href="https://doi.org/10.1186/s13063-016-1769-3" target="_blank" rel="noopener">https://doi.org/10.1186/s13063-016-1769-3</a></li>
+      <li id="ref-chatterjee">Chatterjee, K., Buchanan, A., Cottrell, K., Hughes, S., Day, T. W., &amp; John, N. W. (2022). Immersive virtual reality for the cognitive rehabilitation of stroke survivors. <i>IEEE Transactions on Neural Systems and Rehabilitation Engineering, 30</i>, 719–728. <a href="https://doi.org/10.1109/tnsre.2022.3158731" target="_blank" rel="noopener">https://doi.org/10.1109/tnsre.2022.3158731</a></li>
+      <li id="ref-cucinella">Cucinella, S. L., de Winter, J. C. F., Grauwmeijer, E., Evers, M., &amp; Marchal-Crespo, L. (2025). Towards personalized immersive virtual reality neurorehabilitation: A human-centered design. <i>Journal of NeuroEngineering and Rehabilitation, 22</i>(1), Article 7. <a href="https://doi.org/10.1186/s12984-024-01489-5" target="_blank" rel="noopener">https://doi.org/10.1186/s12984-024-01489-5</a></li>
+      <li id="ref-feigin">Feigin, V. L., Abate, M. D., Abate, Y. H., Abd ElHafeez, S., Abd-Allah, F., Abdelalim, A., Abdelkader, A., Abdelmasseh, M., Abd-Elsalam, S., Abdi, P., Abdollahi, A., Abdoun, M., Abd-Rabu, R., Abdulah, D. M., Abdullahi, A., Abebe, M., Abeldaño Zuñiga, R. A., Abhilash, E. S., Abiodun, O. O., … Murray, C. J. L. (2024). Global, regional, and national burden of stroke and its risk factors, 1990–2021: A systematic analysis for the global burden of disease study 2021. <i>The Lancet Neurology, 23</i>(10), 973–1003. <a href="https://doi.org/10.1016/s1474-4422(24)00369-7" target="_blank" rel="noopener">https://doi.org/10.1016/s1474-4422(24)00369-7</a></li>
+      <li id="ref-hua">Hua, J., Dong, J., Chen, G.-C., &amp; Shen, Y. (2023). Trends in cognitive function before and after stroke in China. <i>BMC Medicine, 21</i>(1), Article 204. <a href="https://doi.org/10.1186/s12916-023-02908-5" target="_blank" rel="noopener">https://doi.org/10.1186/s12916-023-02908-5</a></li>
+      <li id="ref-jhm">John Hopkins Medicine. (2019). <i>Neurological rehabilitation</i>. Johns Hopkins Medicine. <a href="https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/neurological-rehabilitation" target="_blank" rel="noopener">https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/neurological-rehabilitation</a></li>
+      <li id="ref-lorentz">Lorentz, L., Simone, M., Zimmermann, M., Studer, B., Suchan, B., Althausen, A., Estocinova, J., Müller, K., &amp; Lendt, M. (2021). Evaluation of a VR prototype for neuropsychological rehabilitation of attentional functions. <i>Virtual Reality, 27</i>(1), 187–199. <a href="https://doi.org/10.1007/s10055-021-00534-1" target="_blank" rel="noopener">https://doi.org/10.1007/s10055-021-00534-1</a></li>
+      <li id="ref-mizuno">Mizuno, Y., Cai, W., Supekar, K., Makita, K., Takiguchi, S., Tomoda, A., &amp; Vinod, M. (2022). Methylphenidate remediates aberrant brain network dynamics in children with attention‐deficit/hyperactivity disorder: A randomized controlled trial. <i>NeuroImage, 257</i>(119332). <a href="https://doi.org/10.1016/j.neuroimage.2022.119332" target="_blank" rel="noopener">https://doi.org/10.1016/j.neuroimage.2022.119332</a></li>
+      <li id="ref-mroczkowska">Mroczkowska, D., Białkowska, J., &amp; Rakowska, A. (2014). Neurofeedback as supportive therapy after stroke. Case report. <i>Postępy Psychiatrii I Neurologii, 23</i>(4), 190–201. <a href="https://doi.org/10.1016/j.pin.2014.09.002" target="_blank" rel="noopener">https://doi.org/10.1016/j.pin.2014.09.002</a></li>
+      <li id="ref-parsons">Parsons, T. D., Bowerly, T., Buckwalter, J. G., &amp; Rizzo, A. A. (2007). A controlled clinical comparison of attention performance in children with ADHD in a virtual reality classroom compared to standard neuropsychological methods. <i>Child Neuropsychology, 13</i>(4), 363–381. <a href="https://doi.org/10.1080/13825580600943473" target="_blank" rel="noopener">https://doi.org/10.1080/13825580600943473</a></li>
+      <li id="ref-wan">Wan, C., Zhang, Q., Qiu, Y., Zhang, W., Nie, Y., Zeng, S., Wang, J., Shen, X., Yu, C., Wu, X., Zhang, Y., &amp; Li, Y. (2025). Effects of dual-task mode brain-computer interface based on motor imagery and virtual reality on balance and attention in patients with stroke: A randomized controlled pilot trial. <i>Journal of NeuroEngineering and Rehabilitation, 22</i>(1), Article 187. <a href="https://doi.org/10.1186/s12984-025-01730-9" target="_blank" rel="noopener">https://doi.org/10.1186/s12984-025-01730-9</a></li>
+      <li id="ref-weaver">Weaver, N. A., Kuijf, H. J., Aben, H. P., Abrigo, J., Bae, H.-J., Barbay, M., Best, J. G., Bordet, R., Chappell, F. M., Chen, C. P. L. H., Dondaine, T., van der Giessen, R. S., Godefroy, O., Gyanwali, B., Hamilton, O. K. L., Hilal, S., Huenges Wajer, I. M. C., Kang, Y., Kappelle, L. J., … Biessels, G. J. (2021). Strategic infarct locations for post-stroke cognitive impairment: A pooled analysis of individual patient data from 12 acute ischaemic stroke cohorts. <i>The Lancet. Neurology, 20</i>(6), 448–459. PubMed. <a href="https://doi.org/10.1016/S1474-4422(21)00060-0" target="_blank" rel="noopener">https://doi.org/10.1016/S1474-4422(21)00060-0</a></li>
+    </ol>
+  </section>
+
+</main>
+
+<!-- Glossary entries: one source for the inline pop-ups and the glossary dialog -->
+<dialog class="glossary" aria-labelledby="glossary-h">
+  <div class="glossary-head">
+    <h2 id="glossary-h">Glossary</h2>
+    <button class="glossary-close" type="button" aria-label="Close glossary">×</button>
+  </div>
+  <dl>
+    <div class="gl-entry" id="def-cognitive">
+      <dt>Cognitive abilities</dt>
+      <dd>The skills involved in performing the tasks associated with perception, learning, memory, understanding, awareness, reasoning, judgment, intuition, and language. <a href="https://dictionary.apa.org/cognitive-ability" target="_blank" rel="noopener">APA, 2018</a></dd>
+    </div>
+    <div class="gl-entry" id="def-neurorehab">
+      <dt>Neurorehabilitation</dt>
+      <dd>Neurological rehabilitation (rehab) helps people with diseases, injury, or disorders of the nervous system. It can often increase function, ease symptoms, and improve a person's well-being. <a href="https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/neurological-rehabilitation" target="_blank" rel="noopener">Johns Hopkins Medicine, 2019</a></dd>
+    </div>
+  </dl>
+</dialog>
+
+<div class="term-pop" role="tooltip" id="term-pop" hidden></div>
+
+<script src="js/main.js"></script>
+<script src="js/brain.js"></script>
+</body>
+</html>
