@@ -171,7 +171,7 @@ main { position: relative; z-index: 1; }
 .hero-h1 span { display: block; white-space: nowrap; }
 .hero-sub {
   max-width: 36ch; margin: 1.6rem 0 0 auto;
-  color: var(--mist); font-size: 1.8rem; line-height: 1.3;
+  color: var(--mist); font-size: 1.4rem; line-height: 1.6;
 }
 
 .scroll-cue {
@@ -395,7 +395,7 @@ main { position: relative; z-index: 1; }
   .hero { background-position: 26% center; }
   .hero::after { height: 62vh; background: linear-gradient(transparent, rgba(20, 25, 54, 0.92) 45%, var(--dusk-deep)); }
   .hero-top { top: auto; bottom: 12vh; left: var(--pad); right: var(--pad); transform: none; max-width: none; text-align: left; }
-  .hero-sub { margin-left: 0; font-size: 0.95rem; }
+  .hero-sub { margin-left: 0; font-size: 1.2rem; }
   .scroll-cue { bottom: 3vh; }
   .section-menu { min-width: min(300px, calc(100vw - 2.5rem)); }
 }
