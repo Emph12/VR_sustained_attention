@@ -47,7 +47,6 @@
 
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progressFill.style.transform = `scaleY(${max > 0 ? window.scrollY / max : 0})`;
-    updateRows();
   }
 
   /* ---------------- Dropdown ---------------- */
@@ -139,35 +138,14 @@
   dialog.querySelector('.glossary-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 
-  /* ---------------- Gallery rows ----------------
-     Laptops: each row pins and vertical scrolling walks it sideways.
-     Phones / reduced motion: rows scroll sideways with swipe or the arrow buttons. */
-  const rows = Array.from(document.querySelectorAll('.gallery-row')).map(row => ({
-    row, track: row.querySelector('.row-scroller'), travel: 0,
-  }));
-  let walk = false;
-  function layoutRows() {
-    walk = window.innerWidth > 720 && !reduceMotion.matches;
-    rows.forEach(r => {
-      r.row.classList.toggle('is-walk', walk);
-      r.track.style.transform = '';
-      if (!walk) { r.row.style.height = ''; return; }
-      r.travel = Math.max(0, r.track.scrollWidth - r.row.querySelector('.row-pin').clientWidth + 80);
-      r.row.style.height = (window.innerHeight + r.travel) + 'px';
-    });
-    updateRows();
-  }
-  function updateRows() {
-    if (!walk) return;
-    rows.forEach(r => {
-      const p = Math.min(1, Math.max(0, -r.row.getBoundingClientRect().top / (r.travel || 1)));
-      r.track.style.transform = `translate3d(${-p * r.travel}px,0,0)`;
-    });
-  }
-  rows.forEach(r => r.row.querySelectorAll('.row-nav button').forEach(b => b.addEventListener('click', () => {
-    const step = r.track.querySelector('.exhibit').offsetWidth + 40;
-    r.track.scrollBy({ left: Number(b.dataset.dir) * step, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-  })));
+  /* ---------------- Gallery rows: sideways scroll bar, plus arrow buttons ---------------- */
+  document.querySelectorAll('.gallery-row').forEach(row => {
+    const track = row.querySelector('.row-scroller');
+    row.querySelectorAll('.row-nav button').forEach(b => b.addEventListener('click', () => {
+      const step = track.querySelector('.exhibit').offsetWidth + 40;
+      track.scrollBy({ left: Number(b.dataset.dir) * step, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }));
+  });
 
   /* ---------------- YouTube: load the player only when clicked ---------------- */
   document.querySelectorAll('.yt').forEach(a => a.addEventListener('click', e => {
@@ -216,8 +194,6 @@
     ticking = true;
     requestAnimationFrame(() => { onScroll(); ticking = false; });
   }, { passive: true });
-  window.addEventListener('resize', () => { layoutRows(); onScroll(); });
-  window.addEventListener('load', () => { layoutRows(); onScroll(); });
-  layoutRows();
+  window.addEventListener('resize', onScroll);
   onScroll();
 })();

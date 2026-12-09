@@ -19,8 +19,8 @@
   --font: "Archivo", system-ui, sans-serif;
   /* modular scale, ratio 1.333 from 18px */
   --step--1: 0.84rem;
-  --step-0: clamp(1.2rem, 0.85rem + 1vw, 1.55rem);
-  --step-1: clamp(1.45rem, 1rem + 1.5vw, 2rem);
+  --step-0: clamp(1.05rem, 0.7rem + 1vw, 1.3rem);
+  --step-1: clamp(1.25rem, 0.75rem + 1.5vw, 1.75rem);
   --step-2: 2rem;
   --pad: clamp(1.25rem, 5vw, 5rem);
 }
@@ -293,16 +293,7 @@ main { position: relative; z-index: 1; }
 }
 .room-sub { color: var(--mist); margin: 0.5rem 0 0; }
 .row-nav { display: flex; gap: 0.5rem; flex: none; }
-/* Walk mode (laptops): each row pins and vertical scrolling moves it sideways */
-.gallery-row.is-walk { margin-top: 0; }
-.is-walk .row-pin {
-  position: sticky; top: 0; height: 100vh; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: flex-start;
-  margin: 0 calc(-1 * var(--pad)) 0 calc(-1 * (var(--pad) + 2.5rem));
-  padding: 10.5rem var(--pad) 2rem calc(var(--pad) + 2.5rem);
-}
-.is-walk .row-scroller { overflow: visible; width: max-content; scroll-snap-type: none; padding-bottom: 0; will-change: transform; }
-.is-walk .row-nav { display: none; }
+
 .row-nav button {
   width: 2.8rem; height: 2.8rem; border-radius: 50%; cursor: pointer;
   font: inherit; font-size: 1.5rem; line-height: 1; color: var(--ink);
@@ -310,9 +301,13 @@ main { position: relative; z-index: 1; }
 }
 .row-nav button:hover { border-color: var(--fiber-g); }
 .row-scroller {
-  display: flex; gap: 2.5rem; overflow-x: auto; scroll-snap-type: x mandatory;
-  padding-bottom: 1.2rem; scrollbar-color: rgba(238, 240, 251, 0.3) transparent;
+  display: flex; gap: 2.5rem; overflow-x: auto; scroll-snap-type: x proximity;
+  padding-bottom: 1.4rem;
+  scrollbar-width: auto; scrollbar-color: var(--fiber-g) rgba(238, 240, 251, 0.12);
 }
+.row-scroller::-webkit-scrollbar { height: 12px; }
+.row-scroller::-webkit-scrollbar-track { background: rgba(238, 240, 251, 0.12); border-radius: 999px; }
+.row-scroller::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--fiber-r), var(--fiber-g), var(--fiber-b)); border-radius: 999px; }
 .exhibit {
   flex: 0 0 min(980px, 84vw); scroll-snap-align: start;
   display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 1.8rem; align-items: start;
