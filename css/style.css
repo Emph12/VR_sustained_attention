@@ -167,10 +167,11 @@ main { position: relative; z-index: 1; }
   right: var(--pad); top: 50%; transform: translateY(-50%);
   max-width: 52vw; text-align: right;
 }
-.hero-h1 { font-size: clamp(2.2rem, 5.2vw, 5.4rem); }
+.hero-h1 { font-size: clamp(1.7rem, 4vw, 4.4rem); }
 .hero-h1 span { display: block; white-space: nowrap; }
+.hero-sub span { display: block; }
 .hero-sub {
-  max-width: 33ch; margin: 1.6rem 0 0 auto;
+  max-width: none; margin: 1.6rem 0 0 auto;
   color: var(--mist); font-size: 1.3rem; line-height: 1.6;
 }
 
@@ -454,5 +455,4 @@ main { position: relative; z-index: 1; }
 @media (max-width: 520px) {
   .glossary-open { padding: 0.55rem 0.9rem; font-size: 0.9rem; }
   .section-toggle { max-width: 62vw; }
-  .hero-sub { max-width: 22ch; }
 }
