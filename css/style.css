@@ -271,7 +271,8 @@ main { position: relative; z-index: 1; }
 }
 .intro-grid .prose { max-width: none; }
 .side-fig { margin: 0; }
-.side-fig img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+.side-fig img { display: block; width: auto; max-width: 100%; max-height: 78vh; margin-left: auto; border-radius: 6px; border: 1px solid var(--line); }
+.side-fig figcaption { text-align: right; }
 .side-fig figcaption, .credit { margin: 0.6rem 0 0; font-size: 0.85rem; line-height: 1.4; color: var(--mist); }
 
 /* ============================================================
@@ -292,6 +293,16 @@ main { position: relative; z-index: 1; }
 }
 .room-sub { color: var(--mist); margin: 0.5rem 0 0; }
 .row-nav { display: flex; gap: 0.5rem; flex: none; }
+/* Walk mode (laptops): each row pins and vertical scrolling moves it sideways */
+.gallery-row.is-walk { margin-top: 0; }
+.is-walk .row-pin {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-start;
+  margin: 0 calc(-1 * var(--pad)) 0 calc(-1 * (var(--pad) + 2.5rem));
+  padding: 10.5rem var(--pad) 2rem calc(var(--pad) + 2.5rem);
+}
+.is-walk .row-scroller { overflow: visible; width: max-content; scroll-snap-type: none; padding-bottom: 0; will-change: transform; }
+.is-walk .row-nav { display: none; }
 .row-nav button {
   width: 2.8rem; height: 2.8rem; border-radius: 50%; cursor: pointer;
   font: inherit; font-size: 1.5rem; line-height: 1; color: var(--ink);
@@ -302,7 +313,11 @@ main { position: relative; z-index: 1; }
   display: flex; gap: 2.5rem; overflow-x: auto; scroll-snap-type: x mandatory;
   padding-bottom: 1.2rem; scrollbar-color: rgba(238, 240, 251, 0.3) transparent;
 }
-.exhibit { flex: 0 0 min(560px, 84vw); scroll-snap-align: start; }
+.exhibit {
+  flex: 0 0 min(980px, 84vw); scroll-snap-align: start;
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 1.8rem; align-items: start;
+}
+.exhibit .frame { margin: 0; }
 .frame {
   aspect-ratio: 4 / 3; overflow: hidden;
   background: rgba(10, 12, 32, 0.72);
@@ -313,8 +328,8 @@ main { position: relative; z-index: 1; }
 }
 .frame svg { width: 86%; height: auto; }
 .frame img { width: 100%; height: 100%; object-fit: cover; }
-.frame.is-photo { aspect-ratio: 3 / 2; margin-bottom: 0; }
-.frame.is-photo + .credit { margin-bottom: 1rem; }
+.frame.is-photo { aspect-ratio: 3 / 2; }
+.plaque .credit { margin: 0 0 0.8rem; }
 .plaque-h { margin: 0 0 0.5rem; font-size: calc(var(--step-0) * 1.1); font-stretch: 112%; font-weight: 700; line-height: 1.25; }
 .exhibit p { margin: 0; font-size: var(--step-0); line-height: 1.55; color: #d6d9ef; }
 
@@ -398,21 +413,21 @@ main { position: relative; z-index: 1; }
 .no-js .details article + article { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 
 /* ============================================================
-   4. Conclusion frames: text with a video or picture beside it
+   4. Conclusion: one block of text, picture and video on the right
    ============================================================ */
-.concl-frame {
-  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
-  gap: clamp(1.4rem, 3vw, 2.6rem); align-items: center;
-  max-width: 1300px; margin-top: 2rem; padding: clamp(1.4rem, 3vw, 2.6rem);
+.concl-layout {
+  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem); align-items: start;
 }
-.concl-text p { margin: 0 0 1.1em; }
-.concl-text p:last-child { margin-bottom: 0; }
-.concl-media { margin: 0; }
-figure.concl-media img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.concl-layout .prose { max-width: none; }
+.concl-media { position: sticky; top: 6rem; display: flex; flex-direction: column; gap: 1.4rem; }
+.concl-media > img { display: block; width: 100%; height: auto; border-radius: 6px; }
 
-@media (max-width: 1000px) {
-  .intro-grid, .concl-frame { grid-template-columns: 1fr; }
+@media (max-width: 720px) {
+  .intro-grid, .concl-layout, .exhibit { grid-template-columns: 1fr; }
   .side-fig { max-width: 460px; }
+  .side-fig img { margin-left: 0; }
+  .concl-media { position: static; }
 }
 
 /* ============================================================
@@ -431,7 +446,7 @@ figure.concl-media img { display: block; width: 100%; height: auto; border-radiu
 /* ============================================================
    Small screens
    ============================================================ */
-@media (max-width: 860px) {
+@media (max-width: 640px) {
   .progress { display: none; }
   .chapter { padding-left: var(--pad); }
   .hero { background-position: 26% center; }
