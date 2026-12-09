@@ -47,7 +47,6 @@
 
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progressFill.style.transform = `scaleY(${max > 0 ? window.scrollY / max : 0})`;
-    updateGallery();
   }
 
   /* ---------------- Dropdown ---------------- */
@@ -139,51 +138,54 @@
   dialog.querySelector('.glossary-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 
-  /* ---------------- Gallery: vertical scroll walks sideways ---------------- */
-  const gallery = document.querySelector('.gallery');
-  const track = gallery.querySelector('.gallery-track');
-  const meter = gallery.querySelector('.gallery-meter span');
-  let walk = false, travel = 0;
-
-  function layoutGallery() {
-    walk = window.innerWidth >= 860 && !reduceMotion.matches;
-    gallery.classList.toggle('is-stacked', !walk);
-    if (!walk) { gallery.style.height = ''; track.style.transform = ''; return; }
-    travel = Math.max(0, track.scrollWidth - window.innerWidth);
-    gallery.style.height = (window.innerHeight + travel) + 'px';
-    updateGallery();
-  }
-  function updateGallery() {
-    if (!walk) return;
-    const top = gallery.getBoundingClientRect().top;
-    const p = Math.min(1, Math.max(0, -top / (travel || 1)));
-    track.style.transform = `translate3d(${-p * travel}px,0,0)`;
-    meter.style.transform = `scaleX(${p})`;
-  }
-  // keyboard users tabbing into an off-screen exhibit: scroll the page so it comes into view
-  track.addEventListener('focusin', e => {
-    if (!walk) return;
-    const item = e.target.closest('.exhibit, .room');
-    if (!item) return;
-    const offset = item.offsetLeft - window.innerWidth * 0.2;
-    const p = Math.min(1, Math.max(0, offset / (travel || 1)));
-    window.scrollTo({ top: gallery.offsetTop + p * travel, behavior: 'auto' });
+  /* ---------------- Gallery rows: arrow buttons move one exhibit ---------------- */
+  document.querySelectorAll('.gallery-row').forEach(row => {
+    const scroller = row.querySelector('.row-scroller');
+    row.querySelectorAll('.row-nav button').forEach(b => b.addEventListener('click', () => {
+      const step = scroller.querySelector('.exhibit').offsetWidth + 40;
+      scroller.scrollBy({ left: Number(b.dataset.dir) * step, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }));
   });
 
-  /* ---------------- Diagram ---------------- */
-  const nodes = Array.from(document.querySelectorAll('.diagram .node'));
+  /* ---------------- YouTube: load the player only when clicked ---------------- */
+  document.querySelectorAll('.yt').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
+    f.title = 'YouTube video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    a.replaceWith(f);
+  }));
+
+  /* ---------------- Image pop-ups ---------------- */
+  document.querySelectorAll('[data-open-dialog]').forEach(btn => {
+    const d = document.getElementById(btn.dataset.openDialog);
+    btn.addEventListener('click', () => d.showModal());
+    d.querySelector('.dialog-close').addEventListener('click', () => d.close());
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  });
+
+  /* ---------------- Workflow: covered parts revealed on click ---------------- */
+  const spots = Array.from(document.querySelectorAll('.flow-fig .spot'));
   const details = Array.from(document.querySelectorAll('.details [data-detail]'));
-  function selectNode(name) {
-    nodes.forEach(n => n.setAttribute('aria-pressed', n.dataset.node === name ? 'true' : 'false'));
+  function showDetail(name) {
     details.forEach(d => d.classList.toggle('is-active', d.dataset.detail === name));
   }
-  nodes.forEach(n => {
-    n.addEventListener('click', () => selectNode(n.dataset.node));
-    n.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectNode(n.dataset.node); }
-    });
+  spots.forEach(s => s.addEventListener('click', () => {
+    spots.forEach(o => o.setAttribute('aria-pressed', o === s ? 'true' : 'false'));
+    s.classList.add('is-revealed');
+    showDetail(s.dataset.node);
+  }));
+  const revealAll = document.querySelector('.reveal-all');
+  if (revealAll) revealAll.addEventListener('click', () => {
+    const covering = revealAll.getAttribute('aria-pressed') === 'true';
+    spots.forEach(s => s.classList.toggle('is-revealed', !covering));
+    revealAll.setAttribute('aria-pressed', covering ? 'false' : 'true');
+    revealAll.textContent = covering ? 'Reveal all' : 'Cover all';
   });
-  selectNode('vr');
+  showDetail('empty');
 
   /* ---------------- Wire up ---------------- */
   let ticking = false;
@@ -192,9 +194,6 @@
     ticking = true;
     requestAnimationFrame(() => { onScroll(); ticking = false; });
   }, { passive: true });
-  window.addEventListener('resize', () => { layoutGallery(); onScroll(); });
-  reduceMotion.addEventListener?.('change', () => { layoutGallery(); onScroll(); });
-  document.fonts?.ready.then(() => { layoutGallery(); onScroll(); });
-  layoutGallery();
+  window.addEventListener('resize', onScroll);
   onScroll();
 })();
